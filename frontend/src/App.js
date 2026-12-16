@@ -6,7 +6,7 @@ export default function App() {
     return <Studio />;
   }
   if (/^\/(login|enterprise|admin)(?:\/|$)/.test(path)
-      || /^\/creator(?:\/(content|demand|offers))?\/?$/.test(path)) {
+      || /^\/creator(?:\/(content|demand|offers|collaborations))?\/?$/.test(path)) {
     const Console = require('./ConsoleApp').default;
     return <Console />;
   }

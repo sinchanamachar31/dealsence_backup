@@ -14,6 +14,11 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from backend.core.web_startup import configure_web, preflight
+
+# Database modules construct engines at import time.
+configure_web()
+
 from backend.api.audience_accounts import router as account_router
 from backend.api.audience_social import router as audience_router
 from backend.api.monitoring_routes import router as monitoring_router
@@ -118,6 +123,7 @@ async def lifespan(_app: FastAPI):
     if legacy_sim_engine.dialect.name != "sqlite" or core_engine.dialect.name != "sqlite":
         raise RuntimeError("Legacy mode accepts SQLite database URLs only.")
 
+    preflight()
     runtime = AudienceRuntime.from_environment(legacy_sim_engine.url, core_engine.url, settings.cors_origins)
     if runtime is not None:
         try:
@@ -266,7 +272,8 @@ def readiness_check(
     if runtime is not None:
         try:
             with runtime.engine.connect() as connection:
-                connection.execute(text("SELECT 1"))
+                connection.execute(text("SELECT 1 FROM sim_creators LIMIT 1"))
+            core_db.execute(text("SELECT 1 FROM enterprises LIMIT 1"))
         except SQLAlchemyError:
             raise HTTPException(status_code=503, detail="Audience database is unavailable.") from None
         return {

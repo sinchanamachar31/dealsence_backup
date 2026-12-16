@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<rect width="600" height="600" fill="hsl(141,45%,22%)"/>
+<circle cx="510" cy="80" r="165" fill="#ffffff" opacity=".12"/>
+<circle cx="510" cy="80" r="90" fill="none" stroke="#ffe494" stroke-width="3"/>
+<g font-family="Arial,sans-serif" fill="#fff" font-weight="bold" font-size="48">
+<text x="44" y="80" font-size="22" fill="#ffe494">FIELD NOTES / 01</text><text x="44" y="290">Controller Latency</text>
+<text x="44" y="545" font-size="24">@rohan_g  /  Mumbai  /  SIMULATED</text></g></svg>
